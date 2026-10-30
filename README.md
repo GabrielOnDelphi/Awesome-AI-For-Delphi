@@ -55,8 +55,8 @@ CLI "Swiss Army Knife" for Delphi with a standalone MCP server that **lets Claud
   Paired with the `AiSession` workflow engine for AI-driven code analysis (lint findings, style violations) and general build / CI-CD / IDE automation. Works standalone — does not require the RAD Studio IDE open. Actively maintained (v0.9, Apr 2026).  
 
 * [Autopilot for Delphi](https://github.com/GabrielOnDelphi/Autopilot-for-Delphi).  
-Hands the controls of your **running** VCL or FMX app to the AI over MCP: it clicks buttons, types text, reads control state, and screenshots the live form — so the assistant runs the whole open-click-check-fix-recompile loop with no human at the keyboard. Drives `TForm.ShowModal` dialogs via component tools and native OS dialogs (`Application.MessageBox`, Task Dialog, common file dialogs) via a dedicated `dismiss_dialog` tool. Supports Android FMX targets.  
-`[VCL]` `[FMX]` `[Android]`
+Hands the controls of your **running** VCL or FMX app to the AI over MCP: it clicks controls by name, types text, reads labels, sets and reads any published property, and screenshots the live form — so the assistant runs the whole open-click-check-fix-recompile loop with no human at the keyboard. Works in the background and never moves the mouse. Drives `TForm.ShowModal` dialogs via component tools and native OS dialogs (`Application.MessageBox`, Task Dialog, common file dialogs) via a dedicated `dismiss_dialog` tool. Also drives the app from your DUnitX tests with no AI, for repeatable GUI tests on every build. Win32, Win64 and Android (FMX). Free for private use; commercial use needs a paid seat. [Website](https://gabrielmoraru.com/my-delphi-code/autopilot-for-delphi/).  
+`[Claude Code]` `[VCL]` `[FMX]` `[Android]` `[Free for private use]`
 
 ---
 
