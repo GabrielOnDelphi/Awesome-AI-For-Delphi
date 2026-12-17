@@ -11,6 +11,7 @@ Open-source and actively maintained projects. Commercial tools are listed separa
 
 - [Apps](#apps)
 - [MCP Servers](#mcp-servers)
+- [MCP Libraries](#mcp-libraries)
 - [IDE Integration](#ide-integration)
 - [Skills, Agents & Plugins](#skills-agents--plugins)
 - [Cloud LLM API Wrappers](#cloud-llm-api-wrappers)
@@ -44,6 +45,10 @@ Pure Delphi implementation. Listens on localhost:3000/mcp. Integrates with Claud
 * [Delphi-LSP-MCP-Server](https://github.com/SkybuckFlying/Delphi-LSP-MCP-Server).  
 Routes MCP calls to Embarcadero's `DelphiLSP.exe` for live code intelligence: go-to-definition, find references, symbol search. Requires valid Delphi license.  
 
+* [Delphi RAG Lint (drag-lint)](https://github.com/Alexl-git/Delphi-RAG-Lint).  
+Indexes a Delphi project (units, symbols, calls, `uses` lines) into a local SQLite database, so the AI asks "who calls X?" or "what breaks if I change X?" instead of grepping. Also a linter (625 rules, 161 auto-fixable) and a planner that breaks circular unit references. Pure Delphi, no cloud AI. Runs as CLI, LSP server, MCP server and RAD Studio 13 plugin. Early alpha (1.69.1-alpha): expect breaking changes. [Website](https://www.delphi-rag-lint.com).  
+`[Claude Code]` `[RAD Studio 13]` `[Alpha]`
+
 * [DPT — Delphi Processing Tools](https://github.com/WladiD/WDDelphiTools/tree/master/Projects/DPT).  
 CLI "Swiss Army Knife" for Delphi with a standalone MCP server that **lets Claude Code run and debug your Delphi program end-to-end**. The `McpDebugger` exposes:
   - Start / stop / terminate debug sessions
@@ -55,8 +60,46 @@ CLI "Swiss Army Knife" for Delphi with a standalone MCP server that **lets Claud
   Paired with the `AiSession` workflow engine for AI-driven code analysis (lint findings, style violations) and general build / CI-CD / IDE automation. Works standalone — does not require the RAD Studio IDE open. Actively maintained (v0.9, Apr 2026).  
 
 * [Autopilot for Delphi](https://github.com/GabrielOnDelphi/Autopilot-for-Delphi).  
-Hands the controls of your **running** VCL or FMX app to the AI over MCP: it clicks controls by name, types text, reads labels, sets and reads any published property, and screenshots the live form — so the assistant runs the whole open-click-check-fix-recompile loop with no human at the keyboard. Works in the background and never moves the mouse. Drives `TForm.ShowModal` dialogs via component tools and native OS dialogs (`Application.MessageBox`, Task Dialog, common file dialogs) via a dedicated `dismiss_dialog` tool. Also drives the app from your DUnitX tests with no AI, for repeatable GUI tests on every build. Win32, Win64 and Android (FMX). Free for private use; commercial use needs a paid seat. [Website](https://gabrielmoraru.com/my-delphi-code/autopilot-for-delphi/).  
-`[Claude Code]` `[VCL]` `[FMX]` `[Android]` `[Free for private use]`
+Hands the controls of your **running** VCL/FMX app to the AI. The AI clicks the buttons, types into the edit boxes, reads the labels, reads and changes any published property, and takes screenshots. No human at the keyboard. It all happens in the background: Autopilot never moves your mouse, so you keep working while the AI tests your app.
+  - Every control by its Delphi name (`frmMain.btnSave`), also controls with no window handle, like `TLabel` and `TSpeedButton`
+  - A real MCP server, built in. No network port: a named pipe that only your own Windows user can open
+  - Repeatable GUI tests with no AI: your DUnitX tests start the app, click, type and check the result with `Assert`
+  - Not only testing: the AI can operate your program (bulk data entry, batch work, reproducing a bug report, proofreading the GUI)
+  - Your app can give the AI its own commands (`RegisterAutopilotCommand`), and an IDE package lets the AI drive the Delphi 13 IDE itself
+
+  Off in your Release build. Delphi 10.3 Rio to 13 Florence. Win32/Win64 (VCL and FMX), Android (FMX). Works with Claude Code, Kai, Claude Desktop, Cursor, Cline. No third-party dependencies. [Website](https://gabrielmoraru.com/autopilot).  
+`[Claude Code]` `[VCL]` `[FMX]` `[Android]` `[Free]`
+
+* [pastree-mcp](https://github.com/oskliar83/pastree-mcp).  
+MCP server with a semantic index of a Delphi project group: references, callers, impact, rename, unit dependencies, compile. Pre-1.0.  
+`[Claude Code]`
+
+* [delphi-lookup](https://github.com/JavierusTk/delphi-lookup).  
+Fast Delphi symbol search for AI agents, with an LSP server and an MCP adapter on top of DelphiLSP.  
+
+* [AI-Delphi-compiler](https://github.com/GabrielOnDelphi/AI-Delphi-compiler).  
+MSBuild wrapper that gives Claude Code compact JSON compiler results instead of long build logs. Runs PreBuild/PostBuild events, adds source context to each error.  
+`[Claude Code]`
+
+* [mcp-delphi](https://github.com/flydev-fr/mcp-delphi).  
+MCP server that builds and cleans Delphi and Lazarus/FPC projects.  
+`[Lazarus]`
+
+* [Context4D](https://context4d.gdksoftware.com/).  
+Free online MCP fact server by GDK Software: checked Delphi idioms and traps, library catalog, compiling examples, RTL/VCL interface index.  
+`[Claude Code]`
+
+---
+
+## MCP Libraries
+
+*Build your own MCP server in Delphi. Commercial MCP libraries are listed under [Commercial Tools](#commercial-tools).*
+
+* [mcp-server-delphi](https://github.com/danieleteti/mcp-server-delphi).  
+MCP server library on DMVCFramework, by Daniele Teti: expose tools, resources and prompts through attributes and RTTI. stdio and HTTP transports.  
+
+* [MCPConnect](https://github.com/delphi-blocks/MCPConnect).  
+Attribute-driven framework for building MCP servers in Delphi, with its own JSON-RPC 2.0 library.  
 
 ---
 
@@ -71,6 +114,16 @@ Official Embarcadero GetIt patch adding Claude-powered code completion.
 * [Delphi AI Developer](https://github.com/Code4Delphi/Delphi-AI-Developer).  
 Open-source RAD Studio IDE plugin. Chat, code generation, and refactoring directly inside the IDE. Multi-provider: OpenAI, Gemini, Groq, Ollama.  
 
+* [FusionAI](https://github.com/AliDehbansiahkarbon/FusionAI).  
+IDE plugin, successor of ChatGPTWizard: ChatGPT, Gemini, Claude and offline Ollama inside the IDE. RAD Studio XE5 to 12.1.  
+
+* [DelphiRefactoringLight](https://github.com/jaenicke/DelphiRefactoringLight).  
+IDE refactorings built on DelphiLSP (rename, find references, extract method), plus an MCP bridge so AI agents can call them.  
+`[Claude Code]`
+
+* [StaticCodeAnalyser](https://github.com/nrodear/StaticCodeAnalyser).  
+Static analysis plugin for Delphi 12 and 13: 218 rules, and a "Copy AI prompt" command that hands a finding to Claude. Pre-1.0.  
+
 ---
 
 ## Skills, Agents & Plugins
@@ -79,6 +132,28 @@ Open-source RAD Studio IDE plugin. Chat, code generation, and refactoring direct
 
 * [ClaudeCode TokenVampire](https://github.com/GabrielOnDelphi/ClaudeCode_TokenVampire).  
 Real-time token consumption monitor for Claude Code's 5-hour rolling window. Offline tray app: per-hour bar charts (color-coded), cache hit rates, cost estimates, cache-tier expiration countdowns. Zero API calls — reads local usage logs only. Freeware.  
+`[Claude Code]`
+
+* [Claude-Tools-for-Delphi](https://github.com/GabrielOnDelphi/Claude-Tools-for-Delphi).  
+Claude Code skills and agents for Delphi programmers: code review, compile, doc drift update, and more.  
+`[Claude Code]`
+
+* [delphi-ai-skills](https://github.com/danieleteti/delphi-ai-skills).  
+Skills about the Delphi language, code smells, DMVCFramework, WebAPI and JSON-RPC, for Claude, Gemini, Cursor and Codex.  
+
+* [delphiskills](https://github.com/svanas/delphiskills).  
+Book-grounded skills for reviewing, writing, refactoring, testing and compiling Delphi 11+ code, for Claude Code or Codex.  
+`[Claude Code]`
+
+* [claude-delphi](https://github.com/gsut/claude-delphi).  
+Hooks, sub-agents and Python tools for safely refactoring and debugging legacy Delphi VCL and SQL code with Claude Code.  
+`[Claude Code]`
+
+* [delphi-spec-kit](https://github.com/delphicleancode/delphi-spec-kit).  
+Rules, skills and steering files for Delphi, ready for Claude, Cursor, Gemini and Kiro.  
+
+* [claude-skills (vldg)](https://github.com/vldg/claude-skills).  
+One skill: publishes a Delphi component on TMS Smart Setup, DPM and GetIt.  
 `[Claude Code]`
 
 ---
@@ -244,6 +319,10 @@ General (non-Delphi) curated list of ChatGPT resources, tools, and projects. Use
 * [Claude Code Training for Delphi Developers](https://training.gdksoftware.com/).  
 Dedicated training by GDK Software. CLAUDE.md setup, MCP integration, Delphi-specific Claude Code workflows.  
 `[Commercial]` `[Claude Code]`
+
+* [nsoftware MCP SDK](https://www.nsoftware.com/mcpsdk).  
+Components for building MCP servers and clients, event-driven, over stdio or HTTP. Also for C++Builder.  
+`[Commercial]`
 
 ---
 
