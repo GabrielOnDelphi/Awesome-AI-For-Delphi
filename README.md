@@ -86,6 +86,7 @@ MCP server that builds and cleans Delphi and Lazarus/FPC projects.
 `[Lazarus]`
 
 * [Context4D](https://context4d.gdksoftware.com/).  
+* [ReMynd](https://remyndai.com) - macOS desktop app that gives your computer local photographic memory for you and your AI agents. Captures focused windows and runs local audio transcription on your Mac, stored on your computer by default.
 Free online MCP fact server by GDK Software: checked Delphi idioms and traps, library catalog, compiling examples, RTL/VCL interface index.  
 `[Claude Code]`
 
